@@ -1036,7 +1036,7 @@ body.graphic-modal-open {
   left: 0;
   width: min(100%, 46rem);
   aspect-ratio: 3 / 2;
-  background: var(--course-hero-art, url("../new-assets/animation-hero-background.webp")) center / contain no-repeat;
+  background: var(--course-hero-art, url("../new-assets/computer-hero-backgrounds.webp")) center / contain no-repeat;
   mask-image:
     linear-gradient(to right, black 70%, transparent),
     linear-gradient(to bottom, transparent, black 24%, black 86%, transparent);
