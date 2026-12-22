@@ -540,6 +540,38 @@ document.querySelectorAll('img[data-fallback-src]').forEach((image) => {
     });
   })();
 
+  document.addEventListener('DOMContentLoaded', function () {
+  const reviewEl = document.getElementById('reviewSplide');
+  let reviewSplideInstance = null;
+
+  function syncReviewSplide() {
+    if (!reviewEl) return;
+
+    const isMobile = window.innerWidth < 768;
+
+    if (isMobile && !reviewSplideInstance) {
+      reviewSplideInstance = new Splide(reviewEl, {
+        type: 'slide',
+        perPage: 1,
+        perMove: 1,
+        gap: '1rem',
+        arrows: false,
+        pagination: true,
+        autoplay: true,
+        interval: 4000,
+        pauseOnHover: true,
+      });
+      reviewSplideInstance.mount();
+    } else if (!isMobile && reviewSplideInstance) {
+      reviewSplideInstance.destroy(true);
+      reviewSplideInstance = null;
+    }
+  }
+
+  syncReviewSplide();
+  window.addEventListener('resize', syncReviewSplide);
+});
+
 
 
 
