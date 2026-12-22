@@ -1024,23 +1024,28 @@ body.graphic-modal-open {
   padding-bottom: clamp(9.5rem, 36vw, 18rem);
 }
 
-.animation-hero::before,
-.animation-hero::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
+.ims-ai-hero-copy {
+    isolation: isolate;
+    padding-bottom: clamp(8rem, 10vw, 10rem);
+    position: relative;
 }
 
-.animation-hero::before {
-  top: 10rem;
-  left: 0;
-  width: min(100%, 46rem);
-  aspect-ratio: 3 / 2;
-  background: var(--course-hero-art, url("../new-assets/computer-hero-backgrounds.webp")) center / contain no-repeat;
-  mask-image:
-    linear-gradient(to right, black 70%, transparent),
-    linear-gradient(to bottom, transparent, black 24%, black 86%, transparent);
-  mask-composite: intersect;
+.ims-ai-hero-copy:before {
+    content: "";
+    z-index: -1;
+    pointer-events: none;
+    background: var(--ims-hero-art) right bottom -5.75rem / auto 100% no-repeat;
+    height: clamp(20rem, 27vw, 25rem);
+    position: absolute;
+    inset: auto -1rem -2.5rem -2rem;
+    -webkit-mask-image: linear-gradient(#0000, #000 25%);
+    mask-image: linear-gradient(#0000, #000 25%);
+}
+.ims-ai-hero {
+    --ims-hero-art: url(../new-assets/computer-hero-backgrounds.webp);
+    isolation: isolate;
+    background: radial-gradient(at 40% 92%, #e0e7ff 0, #0000 45%), linear-gradient(135deg, #fff 0%, #f8fafc 50%, #fff7ed 100%);
+    border-bottom: 1px solid #e2e8f0;
 }
 
 .animation-hero::after {
